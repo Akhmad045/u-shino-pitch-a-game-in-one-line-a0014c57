@@ -168,6 +168,12 @@ def gate_ok(line):
         return False
     if line.strip() != line or "\n" in line or "\r" in line:
         return False
+    # A pitch is one readable line: refuse control characters too, so
+    # no invisible byte can slip past the length check and surprise
+    # the sealed scorer (the pick and every contender are plain
+    # printable text, so this changes nothing for them).
+    if any(ord(ch) < 32 for ch in line):
+        return False
     return True
 
 
